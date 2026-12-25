@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fffbf5;
+  --color-ink: #1e293b;
+  --color-ink-soft: #475569;
+
+  /* Brand colours sampled from public/logo.png */
+  --color-brand-orange: #ff6800;
+  --color-brand-blue: #0fa3e6;
+  --color-brand-green: #13b37d;
+  --color-brand-purple: #7837ec;
+  --color-brand-pink: #eb4595;
+
+  /* Pin Tailwind's matching shades to the exact logo colours */
+  --color-orange-500: #ff6800;
+  --color-orange-400: #ff8a3d;
+  --color-sky-500: #0fa3e6;
+  --color-emerald-500: #13b37d;
+  --color-violet-600: #7837ec;
+  --color-pink-500: #eb4595;
+
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-flap: flap 0.9s ease-in-out infinite;
+
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(4%, -6%, 0) scale(1.06); }
+    66% { transform: translate3d(-5%, 4%, 0) scale(0.96); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes flap {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-18deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-blue);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}
+
+/* Soft glass surface — blur kept modest for mid-range phones */
+@utility glass {
+  @apply rounded-3xl border border-white/80 bg-white/65 shadow-lg shadow-orange-900/5 backdrop-blur-md;
+}
+@utility glass-strong {
+  @apply rounded-3xl border border-white/90 bg-white/80 shadow-xl shadow-orange-900/10 backdrop-blur-md;
+}
+@utility btn {
+  @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 font-display text-base font-semibold transition-[transform,box-shadow,background-color] duration-200 active:scale-[0.97];
+}
+@utility btn-primary {
+  @apply btn bg-brand-orange text-ink shadow-lg shadow-orange-500/30 hover:-translate-y-0.5 hover:bg-orange-400 hover:shadow-xl hover:shadow-orange-500/30;
+}
+@utility btn-ghost {
+  @apply btn border border-white/90 bg-white/70 text-ink backdrop-blur-md hover:-translate-y-0.5 hover:bg-white;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+}
+
+/* Hide scrollbar on swipe strips while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* 3D flip helpers */
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
