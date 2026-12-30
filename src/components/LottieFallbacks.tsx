@@ -1,13 +1,15 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Blocks, BookOpen, Mail, Music, Palette, PartyPopper, Send } from "lucide-react";
+import { Blocks, BookOpen, GraduationCap, Mail, Music, Palette, PartyPopper, Pencil, Send } from "lucide-react";
 
-export type FallbackKind = "bird" | "blocks" | "painting" | "music" | "reading" | "plane" | "success";
+export type FallbackKind = "bird" | "blocks" | "painting" | "music" | "reading" | "pencil" | "graduation" | "plane" | "success";
 
 const iconFor = {
   blocks: { Cmp: Blocks, color: "text-pink-500", bg: "bg-pink-100" },
   painting: { Cmp: Palette, color: "text-orange-600", bg: "bg-orange-100" },
   music: { Cmp: Music, color: "text-sky-600", bg: "bg-sky-100" },
   reading: { Cmp: BookOpen, color: "text-emerald-600", bg: "bg-emerald-100" },
+  pencil: { Cmp: Pencil, color: "text-pink-600", bg: "bg-pink-100" },
+  graduation: { Cmp: GraduationCap, color: "text-orange-600", bg: "bg-orange-100" },
   plane: { Cmp: Send, color: "text-sky-600", bg: "bg-sky-100" },
   success: { Cmp: PartyPopper, color: "text-orange-600", bg: "bg-orange-100" },
 } as const;

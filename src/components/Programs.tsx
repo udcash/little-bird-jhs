@@ -13,6 +13,8 @@ const fallbackFor: Record<string, FallbackKind> = {
   nursery: "painting",
   "jr-kg": "music",
   "sr-kg": "reading",
+  primary: "pencil",
+  middle: "graduation",
 };
 
 function useCanHover() {
@@ -122,11 +124,11 @@ export function Programs() {
       <div className="container-page">
         <SectionHeading
           id="programs-title"
-          eyebrow="Our programs"
-          title="A program for every little stage"
-          body={`From first steps to school-ready — ${canHover ? "hover over" : "tap"} a card to see the daily rhythm and the milestones we nurture.`}
+          eyebrow="Play to 8th Class"
+          title="A class for every stage"
+          body={`From first rhymes in Playgroup to confident learners in Class 8 — ${canHover ? "hover over" : "tap"} a card to see the daily rhythm and the milestones we nurture.`}
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {programs.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
               <ProgramCard p={p} canHover={canHover} />

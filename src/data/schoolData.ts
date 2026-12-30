@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  Little Birds Play School — central content file
+ *  The Little Bird Junior High School — central content file
  *  Edit copy, programs, schedule, testimonials, contact details
  *  and Lottie animation paths here. Components read from this.
  * ─────────────────────────────────────────────────────────────
@@ -10,25 +10,22 @@ export type Accent = "orange" | "blue" | "green" | "purple" | "pink";
 
 /* ───────── School basics ───────── */
 export const school = {
-  name: "Little Birds Play School",
-  shortName: "Little Birds",
+  name: "The Little Bird Junior High School",
+  shortName: "Little Bird",
+  classes: "Play to 8th Class",
   tagline: "Where Little Wings Learn to Fly",
-  phone: "+91 98765 43210", // display format
-  phoneHref: "tel:+919876543210",
-  whatsappHref: "https://wa.me/919876543210?text=Hi%20Little%20Birds%2C%20I%27d%20like%20to%20know%20more%20about%20admissions.",
-  email: "hello@littlebirds.school",
-  address: ["12 Sunflower Lane, Green Park", "Your City – 000000"],
-  mapsHref: "https://maps.google.com/?q=Little+Birds+Play+School",
+  phone: "+91 91491 20665", // display format
+  phoneHref: "tel:+919149120665",
+  whatsappHref: "https://wa.me/919149120665?text=Hi%20Little%20Bird%2C%20I%27d%20like%20to%20know%20more%20about%20admissions.",
+  email: "thelittlebird.jhs@gmail.com",
+  address: ["Ashok Nagar, near Prachin Shiv Mandir", "Roorkee, Uttarakhand"],
+  mapsHref: "https://www.google.com/maps/search/?api=1&query=Ashok+Nagar+near+Prachin+Shiv+Mandir+Roorkee",
   timings: [
     { label: "Mon – Fri", value: "8:30 AM – 1:00 PM" },
     { label: "Daycare", value: "1:00 PM – 6:30 PM" },
     { label: "Saturday", value: "Visits by appointment" },
   ],
-  socials: [
-    { name: "Instagram", href: "https://instagram.com/" },
-    { name: "Facebook", href: "https://facebook.com/" },
-    { name: "YouTube", href: "https://youtube.com/" },
-  ] as const,
+  socials: [{ name: "Instagram", href: "https://www.instagram.com/thelittlebird.jhs/" }] as const,
 };
 
 /* ───────── Lottie animation paths ─────────
@@ -42,6 +39,8 @@ export const lottie = {
   programPainting: "/animations/painting.json",
   programMusic: "/animations/music.json",
   programReading: "/animations/reading.json",
+  programPrimary: "/animations/primary.json",
+  programMiddle: "/animations/middle-school.json",
   contactPlane: "/animations/paper-plane.json",
   successBird: "/animations/success.json",
 } as const;
@@ -52,6 +51,7 @@ export const navLinks = [
   { label: "Programs", href: "#programs" },
   { label: "Our Day", href: "#our-day" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Videos", href: "#videos" },
   { label: "Parents", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -62,11 +62,11 @@ export const hero = {
   headline: "Where Little Wings",
   headlineAccent: "Learn to Fly",
   subcopy:
-    "A warm, play-based preschool for children aged 1.5 to 5. Caring teachers, a safe CCTV-monitored campus, and days filled with curiosity, giggles and gentle growth.",
+    "A warm, joyful school from Playgroup to Class 8 in Ashok Nagar, Roorkee. Caring teachers, a safe CCTV-monitored campus, and learning that grows with your child — from first rhymes to confident middle-schoolers.",
   primaryCta: { label: "Book a School Tour", href: "#book-tour" },
   secondaryCta: { label: "Explore Programs", href: "#programs" },
   badges: [
-    { label: "Ages 1.5–5", icon: "Baby", accent: "orange" },
+    { label: "Play to 8th", icon: "GraduationCap", accent: "orange" },
     { label: "Safe Campus", icon: "ShieldCheck", accent: "green" },
     { label: "1:8 Ratio", icon: "Users", accent: "blue" },
   ] as { label: string; icon: IconName; accent: Accent }[],
@@ -79,6 +79,8 @@ export const features: {
   icon: IconName;
   accent: Accent;
   size: "lg" | "md" | "sm";
+  /** Optional photo (path in /public) shown on the large card. */
+  image?: { src: string; alt: string };
 }[] = [
   {
     title: "CCTV & child-safe campus",
@@ -86,17 +88,18 @@ export const features: {
     icon: "ShieldCheck",
     accent: "green",
     size: "lg",
+    image: { src: "/images/gallery/campus-entrance-960.webp", alt: "Teachers welcoming families at our decorated school entrance" },
   },
   {
     title: "Trained, caring educators",
-    body: "Early-childhood certified teachers with first-aid training who greet every child by name.",
+    body: "Early-years specialists for our youngest and qualified subject teachers up to Class 8 — all first-aid trained.",
     icon: "HeartHandshake",
     accent: "pink",
     size: "md",
   },
   {
     title: "Holistic play-based curriculum",
-    body: "Montessori-inspired, theme-based learning that grows language, motor skills and confidence.",
+    body: "Play-based early years that grow into activity-led learning, projects and exhibitions through Class 8.",
     icon: "Puzzle",
     accent: "purple",
     size: "sm",
@@ -179,11 +182,35 @@ export const programs: Program[] = [
     lottie: lottie.programReading,
     timing: "8:30 AM – 1:00 PM",
     rhythm: ["Show & tell", "Reading & writing workshop", "Math lab & STEM play", "Projects & field trips"],
-    milestones: ["Reads simple sentences", "Adds & subtracts to 10", "Solves problems with friends", "Ready for Grade 1"],
+    milestones: ["Reads simple sentences", "Adds & subtracts to 10", "Solves problems with friends", "Ready for Class 1"],
+  },
+  {
+    id: "primary",
+    name: "Primary",
+    age: "Class 1 – 5",
+    blurb: "Strong foundations in reading, maths and curiosity — with activities that keep learning joyful.",
+    accent: "pink",
+    icon: "Pencil",
+    lottie: lottie.programPrimary,
+    timing: "8:00 AM – 1:30 PM",
+    rhythm: ["Assembly & morning prayer", "English, Hindi & Maths", "EVS projects & experiments", "Art, music & sports"],
+    milestones: ["Reads & writes fluently", "Confident with numbers & tables", "Works well on group projects", "Speaks up in class & on stage"],
+  },
+  {
+    id: "middle",
+    name: "Middle School",
+    age: "Class 6 – 8",
+    blurb: "Curious, confident young learners, ready for high school and beyond.",
+    accent: "orange",
+    icon: "GraduationCap",
+    lottie: lottie.programMiddle,
+    timing: "8:00 AM – 2:00 PM",
+    rhythm: ["Assembly & current affairs", "Science, Maths & Social Studies", "Labs, exhibitions & computers", "Sports, clubs & life skills"],
+    milestones: ["Thinks critically & asks why", "Presents projects with confidence", "Builds study habits & responsibility", "Ready for Class 9 and beyond"],
   },
 ];
 
-/* ───────── A day at Little Birds ───────── */
+/* ───────── A day in our early years ───────── */
 export const schedule: {
   time: string;
   title: string;
@@ -235,40 +262,46 @@ export const schedule: {
 ];
 
 /* ───────── Gallery ─────────
- * Replace `src` with your own photos in /public/images/ (e.g. "/images/classroom.jpg").
- * Placeholder images are from Unsplash.
+ * Photos live in /public/images/gallery/ as <slug>-480.webp and <slug>-960.webp.
+ * To add one: save both sizes there and add an entry below.
  */
-export const gallery: { src: string; alt: string; caption: string; accent: Accent }[] = [
-  {
-    src: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=70",
-    alt: "Colourful building blocks on a classroom table",
-    caption: "Bright, airy classrooms",
-    accent: "orange",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=70",
-    alt: "Child painting with bright colours",
-    caption: "Messy art studio",
-    accent: "pink",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=70",
-    alt: "Children's toys arranged on shelves",
-    caption: "Montessori play corners",
-    accent: "purple",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=70",
-    alt: "Kids playing outdoors on a sunny day",
-    caption: "Shaded outdoor play area",
-    accent: "green",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=800&q=70",
-    alt: "Picture books on a reading shelf",
-    caption: "Cosy reading nook",
-    accent: "orange",
-  },
+export const galleryCategories = ["Celebrations", "Annual Day", "Independence Day", "Result Day", "Campus"] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+
+export type GalleryPhoto = { slug: string; alt: string; caption: string; category: GalleryCategory; accent: Accent };
+
+export const gallery: GalleryPhoto[] = [
+  { slug: "janmashtami-krishna-radha", alt: "Two children dressed as Krishna and Radha, one playing a flute", caption: "Janmashtami — little Krishna & Radha", category: "Celebrations", accent: "orange" },
+  { slug: "annual-day-performance", alt: "Children in red outfits performing a dance on the Annual Day stage", caption: "Annual Day dance performance", category: "Annual Day", accent: "pink" },
+  { slug: "independence-day-flag", alt: "A student in uniform proudly holding the Indian flag", caption: "Independence Day pride", category: "Independence Day", accent: "green" },
+  { slug: "result-day-medal", alt: "A teacher with a student wearing a graduation cap and medal", caption: "Result Day — a shining medal", category: "Result Day", accent: "purple" },
+  { slug: "campus-entrance", alt: "Teachers standing at the decorated school entrance under a colourful Welcome banner", caption: "Our warm welcome at the gate", category: "Campus", accent: "blue" },
+  { slug: "janmashtami-costumes", alt: "Two children in festive costumes posing in front of a decorated stage", caption: "Festive dress-up day", category: "Celebrations", accent: "pink" },
+  { slug: "annual-day-stage", alt: "Children in colourful costumes on stage at Annual Day", caption: "Stars of the Annual Day stage", category: "Annual Day", accent: "orange" },
+  { slug: "independence-day-salute", alt: "Children in uniform dancing and saluting at the Independence Day event", caption: "Dancing for the nation", category: "Independence Day", accent: "green" },
+  { slug: "result-day-certificate", alt: "A teacher presenting a certificate to a young student in a graduation cap", caption: "Proud certificate moment", category: "Result Day", accent: "purple" },
+  { slug: "festival-teachers", alt: "Teachers in traditional dress celebrating a festival with sweets and fruit", caption: "Our teachers celebrating together", category: "Celebrations", accent: "orange" },
+  { slug: "annual-day-award", alt: "Guests presenting an award to a young student on stage", caption: "Applause for our little achievers", category: "Annual Day", accent: "pink" },
+  { slug: "independence-day-rally", alt: "Children waving flags during an Independence Day rally on the street", caption: "Tiranga rally", category: "Independence Day", accent: "green" },
+  { slug: "graduation-welcome-board", alt: "Handmade 'Welcome to Graduation Ceremony' board with smiling paper faces", caption: "Handmade graduation decor", category: "Result Day", accent: "blue" },
+  { slug: "annual-day-trophies", alt: "Rows of trophies arranged on a table beside a Saraswati idol", caption: "Trophies waiting for winners", category: "Annual Day", accent: "orange" },
+  { slug: "independence-day-group", alt: "Students, teachers and guests together for an Independence Day group photo", caption: "One big Little Bird family", category: "Independence Day", accent: "blue" },
+  { slug: "result-day-report-card", alt: "A student in a graduation cap holding up a report card and trophy", caption: "Report card smiles", category: "Result Day", accent: "purple" },
+  { slug: "independence-day-podium", alt: "Decorated podium with the school logo, doves and Indian flags", caption: "Our podium, dressed for the day", category: "Independence Day", accent: "pink" },
+  { slug: "result-day-proud-parent", alt: "A parent standing beside a student holding a certificate", caption: "Celebrating with families", category: "Result Day", accent: "green" },
+];
+
+/* ───────── Videos ─────────
+ * Compressed vertical clips in /public/videos/ (<slug>.mp4 + <slug>-poster.webp).
+ * They only download when a visitor taps play.
+ */
+export const videos: { slug: string; title: string; blurb: string; accent: Accent }[] = [
+  { slug: "annual-day", title: "Annual Day", blurb: "Lights, costumes and big performances by our little stars.", accent: "orange" },
+  { slug: "holi", title: "Holi Celebration", blurb: "Colours, giggles and safe, gentle festival fun.", accent: "pink" },
+  { slug: "campus-tour", title: "Campus Walk-through", blurb: "Take a peek inside our classrooms and corridors.", accent: "blue" },
+  { slug: "exhibition", title: "Science Exhibition", blurb: "Young minds proudly showing their models to guests.", accent: "purple" },
+  { slug: "independence-day", title: "Independence Day", blurb: "Flags high for our Tiranga rally through the neighbourhood.", accent: "green" },
+  { slug: "result-day", title: "Result Day", blurb: "Caps, certificates and proud parents.", accent: "orange" },
 ];
 
 /* ───────── Testimonials ───────── */
@@ -289,7 +322,7 @@ export const testimonials: { quote: string; name: string; role: string; accent: 
   },
   {
     quote:
-      "Our son went from shy to confidently doing show-and-tell. Sr. KG prepared him beautifully for big school.",
+      "Our son went from shy to confidently doing show-and-tell. After Sr. KG he moved up to Class 1 here without a single tear.",
     name: "Fatima A.",
     role: "Parent of Zayan, Sr. KG",
     accent: "green",
@@ -305,6 +338,10 @@ export const testimonials: { quote: string; name: string; role: string; accent: 
 
 /* ───────── FAQ ───────── */
 export const faqs: { q: string; a: string }[] = [
+  {
+    q: "Which classes do you offer?",
+    a: "We teach from Play to 8th Class: Playgroup, Nursery, Jr. KG and Sr. KG in the early years, then Classes 1 to 5 (Primary) and Classes 6 to 8 (Middle School).",
+  },
   {
     q: "What is the right age to start Playgroup?",
     a: "Children can join Playgroup from 1.5 years. We offer a gentle settling-in week where a parent can stay for the first few days.",
@@ -331,7 +368,7 @@ export const faqs: { q: string; a: string }[] = [
 export const bookingForm = {
   title: "Book a Campus Tour",
   subtitle: "Come see our classrooms, meet our teachers and let your little one explore. Visits take about 30 minutes.",
-  childAges: ["1.5 – 2.5 years", "2.5 – 3.5 years", "3.5 – 4.5 years", "4.5 – 5.5 years"],
+  childAges: ["Playgroup (1.5 – 2.5 yrs)", "Nursery (2.5 – 3.5 yrs)", "Jr. KG (3.5 – 4.5 yrs)", "Sr. KG (4.5 – 5.5 yrs)", "Class 1 – 5 (Primary)", "Class 6 – 8 (Middle School)"],
   visitDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   successTitle: "Yay! Your visit is booked",
   successBody: "We'll call you within one working day to confirm a time. We can't wait to meet your little bird!",
@@ -353,4 +390,6 @@ export type IconName =
   | "Sunrise"
   | "Paintbrush"
   | "TreePine"
-  | "Moon";
+  | "Moon"
+  | "Pencil"
+  | "GraduationCap";

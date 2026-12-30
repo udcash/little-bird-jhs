@@ -10,6 +10,7 @@ import { MobileActionBar } from "./components/MobileActionBar";
 import { Navbar } from "./components/Navbar";
 import { Programs } from "./components/Programs";
 import { Testimonials } from "./components/Testimonials";
+import { Videos } from "./components/Videos";
 import { WaveDivider } from "./components/WaveDivider";
 import { WhyUs } from "./components/WhyUs";
 
@@ -34,6 +35,7 @@ export default function App() {
         </div>
         <DailySchedule />
         <Gallery />
+        <Videos />
         <Testimonials />
         <FAQ />
         <BookTour />

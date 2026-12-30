@@ -14,7 +14,7 @@ const empty: Values = { parentName: "", childAge: "", phone: "", visitDay: "" };
 function validate(v: Values): Errors {
   const e: Errors = {};
   if (v.parentName.trim().length < 2) e.parentName = "Please tell us your name.";
-  if (!v.childAge) e.childAge = "Please choose your child's age group.";
+  if (!v.childAge) e.childAge = "Please choose the class you're interested in.";
   const digits = v.phone.replace(/\D/g, "");
   if (!digits) e.phone = "We need a number to confirm your visit.";
   else if (digits.length < 10 || digits.length > 13) e.phone = "Please enter a valid 10-digit phone number.";
@@ -99,7 +99,7 @@ export function BookTour() {
   };
 
   const waText = encodeURIComponent(
-    `Hi Little Birds! I'd like to book a campus tour.\nName: ${values.parentName}\nChild's age: ${values.childAge}\nPreferred day: ${values.visitDay}\nPhone: ${values.phone}`,
+    `Hi Little Bird! I'd like to book a campus tour.\nName: ${values.parentName}\nClass: ${values.childAge}\nPreferred day: ${values.visitDay}\nPhone: ${values.phone}`,
   );
 
   return (
@@ -189,7 +189,7 @@ export function BookTour() {
 
                   <div>
                     <label htmlFor={`${uid}-childAge`} className="font-display text-[15px] font-semibold text-ink">
-                      Child's age
+                      Class applying for
                     </label>
                     <div className="relative">
                       <select
@@ -202,7 +202,7 @@ export function BookTour() {
                         className={`${inputBase} appearance-none pr-12 ${values.childAge ? "" : "text-slate-400"} ${show("childAge") ? "border-red-300" : "border-white"}`}
                       >
                         <option value="" disabled>
-                          Select age group
+                          Select a class
                         </option>
                         {bookingForm.childAges.map((a) => (
                           <option key={a} value={a} className="text-ink">
@@ -226,7 +226,7 @@ export function BookTour() {
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="98765 43210"
+                      placeholder="10-digit mobile number"
                       value={values.phone}
                       onChange={(e) => set("phone", e.target.value)}
                       onBlur={() => blur("phone")}

@@ -34,9 +34,9 @@ export function DailySchedule() {
       <div className="container-page">
         <SectionHeading
           id="day-title"
-          eyebrow="A day at Little Birds"
+          eyebrow="A day in our early years"
           title="Gentle rhythms, joyful days"
-          body="Predictable routines help little ones feel secure. Tap through a typical morning."
+          body="Predictable routines help little ones feel secure. Tap through a typical Playgroup to Sr. KG morning."
         />
 
         <Reveal>

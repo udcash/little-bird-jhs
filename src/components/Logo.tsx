@@ -14,9 +14,9 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       />
       <span className="flex flex-col leading-none">
         <span className="font-display text-lg font-semibold text-ink">
-          Little <span className="text-brand-orange">Birds</span>
+          Little <span className="text-brand-orange">Bird</span>
         </span>
-        {!compact && <span className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">Play School</span>}
+        {!compact && <span className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft">Junior High School</span>}
       </span>
     </span>
   );

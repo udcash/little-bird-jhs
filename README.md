@@ -1,4 +1,4 @@
-# Little Birds Play School
+# The Little Bird Junior High School
 
 Vite + React + TypeScript + Tailwind CSS v4 + framer-motion.
 

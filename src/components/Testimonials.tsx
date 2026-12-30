@@ -12,7 +12,7 @@ export function Testimonials() {
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" className="relative py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading id="testimonials-title" eyebrow="Kind words" title="Loved by little ones & their grown-ups" />
+        <SectionHeading id="testimonials-title" eyebrow="Kind words" title="Loved by children & their families" />
 
         <Reveal>
           <div

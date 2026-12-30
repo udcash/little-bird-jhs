@@ -1,7 +1,7 @@
 import type { Accent } from "../data/schoolData";
 
 /**
- * Brand accents — taken from the Little Birds logo.
+ * Brand accents — taken from the Little Bird logo.
  * The -500/-600 Tailwind shades are pinned to the exact logo colours in index.css.
  * Full class strings are listed so Tailwind can detect them statically.
  */

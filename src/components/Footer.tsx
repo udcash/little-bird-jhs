@@ -13,7 +13,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-ink-soft">
-              A warm, safe and playful nest where children aged 1.5–5 discover the joy of learning.
+              A warm, safe and joyful school in Roorkee where children from Playgroup to Class 8 discover the joy of learning.
             </p>
             <div className="mt-5 flex gap-2">
               {school.socials.map((s) => (

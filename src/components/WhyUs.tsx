@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
+import { asset } from "../data/asset";
 import { features, stats } from "../data/schoolData";
 import { accent } from "./accents";
 import { Icon } from "./Icon";
@@ -73,10 +74,25 @@ export function WhyUs() {
                   aria-hidden="true"
                   className={`absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-60 blur-2xl transition-transform duration-500 group-hover:scale-125 ${a.soft}`}
                 />
-                <div className={`relative flex h-full flex-col ${big ? "justify-between gap-10" : "gap-4"}`}>
-                  <span className={`grid place-items-center rounded-2xl ${a.soft} ${big ? "h-16 w-16" : "h-12 w-12"}`}>
-                    <Icon name={f.icon} className={`${a.text} ${big ? "h-8 w-8" : "h-6 w-6"}`} />
-                  </span>
+                <div className={`relative flex h-full flex-col ${big ? "justify-between gap-6" : "gap-4"}`}>
+                  {f.image ? (
+                    <div className="relative -mx-2 -mt-2 overflow-hidden rounded-[1.4rem] sm:-mx-3 sm:-mt-3">
+                      <img
+                        src={asset(f.image.src)}
+                        alt={f.image.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover object-top lg:aspect-[16/11]"
+                      />
+                      <span className={`absolute bottom-3 left-3 grid h-12 w-12 place-items-center rounded-2xl bg-white/90 shadow-md backdrop-blur-sm`}>
+                        <Icon name={f.icon} className={`h-6 w-6 ${a.text}`} />
+                      </span>
+                    </div>
+                  ) : (
+                    <span className={`grid place-items-center rounded-2xl ${a.soft} ${big ? "h-16 w-16" : "h-12 w-12"}`}>
+                      <Icon name={f.icon} className={`${a.text} ${big ? "h-8 w-8" : "h-6 w-6"}`} />
+                    </span>
+                  )}
                   <div>
                     <h3 className={`font-semibold text-ink ${big ? "text-2xl sm:text-3xl" : "text-xl"}`}>{f.title}</h3>
                     <p className={`mt-2 leading-relaxed text-ink-soft ${big ? "text-base sm:text-lg" : "text-[15px]"}`}>{f.body}</p>

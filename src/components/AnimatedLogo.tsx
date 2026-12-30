@@ -2,7 +2,7 @@ import type { KeyboardEvent, MouseEvent } from "react";
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
 
 /**
- * Vector redraw of the Little Birds logo (public/logo.png), split into parts so
+ * Vector redraw of the Little Bird logo (public/logo.png), split into parts so
  * each can move: the house outline draws itself, the bird hops in, the tail
  * feathers fan, the wing flaps and the eye blinks. Tapping makes it chirp-hop.
  *
@@ -37,7 +37,7 @@ export function AnimatedLogo({
   idle = true,
   interactive = true,
   onTap,
-  label = "Little Birds Play School logo",
+  label = "The Little Bird Junior High School logo",
 }: Props) {
   const reduce = useReducedMotion();
   const hop = useAnimationControls();
