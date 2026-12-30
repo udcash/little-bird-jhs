@@ -19,8 +19,12 @@ function ReelCard({ v, active, onPlay }: { v: Video; active: boolean; onPlay: ()
   const a = accent[v.accent];
   const poster = asset(`/videos/${v.slug}-poster.webp`);
 
+  // Pause only once the card has been on screen and is then scrolled away.
+  // (inView starts false on mount; pausing then would cancel autoplay.)
+  const seen = useRef(false);
   useEffect(() => {
-    if (active && !inView) video.current?.pause();
+    if (inView) seen.current = true;
+    else if (active && seen.current) video.current?.pause();
   }, [active, inView]);
 
   return (
